@@ -28,11 +28,15 @@ const animated = useTransition(target, {
     transition: TransitionPresets.easeOutExpo,
 });
 
+/**
+ * Animates on first view, then again whenever the value changes (the
+ * interactive demo feeds it live figures).
+ */
 watch(
-    inView,
-    (visible) => {
+    [inView, () => value],
+    ([visible, next]) => {
         if (visible) {
-            target.value = value;
+            target.value = next;
         }
     },
     { immediate: true },

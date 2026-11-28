@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { Menu, Moon, Sun, X } from '@lucide/vue';
 import { useWindowScroll } from '@vueuse/core';
 import { ConfigProvider } from 'reka-ui';
@@ -9,13 +9,32 @@ import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/composables/useAppearance';
 import { dashboard, home, login, privacy, register, terms } from '@/routes';
 
-const sections = [
+const homeSections = [
     { id: 'features', title: 'المزايا' },
     { id: 'how-it-works', title: 'كيف تعمل' },
     { id: 'preview', title: 'معاينة المنصة' },
     { id: 'pricing', title: 'الأسعار' },
     { id: 'faq', title: 'الأسئلة الشائعة' },
-] as const;
+];
+
+const landingV2Sections = [
+    { id: 'features', title: 'المزايا' },
+    { id: 'walkthrough', title: 'شاهدها تعمل' },
+    { id: 'try', title: 'جرّبها بأرقامك' },
+    { id: 'pricing', title: 'السعر' },
+    { id: 'faq', title: 'الأسئلة الشائعة' },
+];
+
+const page = usePage();
+
+/**
+ * The second landing page has its own sections, and its links stay on it
+ * instead of jumping back to the home page.
+ */
+const isLandingV2 = computed(() => page.component === 'public/LandingV2');
+const sections = computed(() =>
+    isLandingV2.value ? landingV2Sections : homeSections,
+);
 
 const { resolvedAppearance, updateAppearance } = useAppearance();
 const isDark = computed(() => resolvedAppearance.value === 'dark');
@@ -28,7 +47,7 @@ function toggleAppearance(): void {
 }
 
 function sectionHref(id: string): string {
-    return `${home().url}#${id}`;
+    return isLandingV2.value ? `#${id}` : `${home().url}#${id}`;
 }
 </script>
 

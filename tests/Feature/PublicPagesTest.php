@@ -19,6 +19,24 @@ test('the landing page shows the configured study price', function () {
         );
 });
 
+test('the second landing page shows the configured study offer', function () {
+    config([
+        'certainty.study_price' => 950,
+        'certainty.currency' => 'SAR',
+        'certainty.draft_duration_days' => 45,
+    ]);
+
+    $this->get(route('landing.v2'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('public/LandingV2')
+            ->where('price', 950)
+            ->where('currency', 'SAR')
+            ->where('draftDurationDays', 45)
+            ->has('contact'),
+        );
+});
+
 test('guests can read the legal pages', function (string $routeName, string $component) {
     $this->get(route($routeName))
         ->assertOk()

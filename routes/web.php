@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LandingV2Controller;
 use App\Http\Controllers\PaymentReceiptController;
 use App\Http\Controllers\StudyController;
 use App\Http\Controllers\StudyReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('landing-page2', LandingV2Controller::class)->name('landing.v2');
 Route::inertia('privacy', 'public/Privacy')->name('privacy');
 Route::inertia('terms', 'public/Terms')->name('terms');
 
