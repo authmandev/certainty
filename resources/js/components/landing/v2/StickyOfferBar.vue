@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { useStartStudyLink } from '@/composables/useStartStudyLink';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft } from '@lucide/vue';
 import { useMediaQuery, useWindowScroll, useWindowSize } from '@vueuse/core';
 import { computed } from 'vue';
 import { Button } from '@/components/ui/button';
-import { create as createStudy } from '@/routes/studies';
 
 const { formattedPrice } = defineProps<{
     formattedPrice: string;
@@ -32,6 +32,8 @@ const isVisible = computed(() => {
 
     return y.value > showFrom && y.value + height.value < pageHeight - 700;
 });
+
+const startStudy = useStartStudyLink();
 </script>
 
 <template>
@@ -55,8 +57,8 @@ const isVisible = computed(() => {
                     >
                 </p>
                 <Button class="group shrink-0 rounded-xl" as-child>
-                    <Link :href="createStudy()">
-                        ابدأ الآن
+                    <Link :href="startStudy.href">
+                        {{ startStudy.isAdmin ? 'لوحة الإدارة' : 'ابدأ الآن' }}
                         <ArrowLeft
                             class="size-4 transition-transform group-hover:-translate-x-1"
                         />

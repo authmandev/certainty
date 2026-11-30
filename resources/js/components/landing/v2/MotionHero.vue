@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useStartStudyLink } from '@/composables/useStartStudyLink';
 import { Link } from '@inertiajs/vue3';
 import {
     ArrowLeft,
@@ -22,7 +23,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { useScrollScene } from '@/composables/useScrollScene';
 import { formatNumber } from '@/lib/format';
-import { create as createStudy } from '@/routes/studies';
 
 const { formattedPrice } = defineProps<{
     formattedPrice: string;
@@ -342,6 +342,8 @@ useScrollScene(root, ({ gsap, ScrollTrigger, conditions, startSign }) => {
         stage.removeEventListener('pointerleave', onPointerLeave);
     };
 });
+
+const startStudy = useStartStudyLink();
 </script>
 
 <template>
@@ -405,8 +407,12 @@ useScrollScene(root, ({ gsap, ScrollTrigger, conditions, startSign }) => {
                         class="group h-12 w-full px-7 text-base shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 sm:w-auto"
                         as-child
                     >
-                        <Link :href="createStudy()">
-                            ابدأ دراستك الآن
+                        <Link :href="startStudy.href">
+                            {{
+                                startStudy.isAdmin
+                                    ? 'الانتقال إلى لوحة الإدارة'
+                                    : 'ابدأ دراستك الآن'
+                            }}
                             <ArrowLeft
                                 class="size-4 transition-transform group-hover:-translate-x-1"
                             />

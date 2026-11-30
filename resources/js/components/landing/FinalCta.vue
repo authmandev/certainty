@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { useStartStudyLink } from '@/composables/useStartStudyLink';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft } from '@lucide/vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import Reveal from '@/components/landing/Reveal.vue';
 import { Button } from '@/components/ui/button';
 import { register } from '@/routes';
-import { create as createStudy } from '@/routes/studies';
+
+const startStudy = useStartStudyLink();
 </script>
 
 <template>
@@ -44,8 +46,12 @@ import { create as createStudy } from '@/routes/studies';
                         class="group h-12 w-full bg-white px-8 text-base text-ink hover:bg-white/90 sm:w-auto"
                         as-child
                     >
-                        <Link :href="createStudy()">
-                            ابدأ دراسة الجدوى
+                        <Link :href="startStudy.href">
+                            {{
+                                startStudy.isAdmin
+                                    ? 'الانتقال إلى لوحة الإدارة'
+                                    : 'ابدأ دراسة الجدوى'
+                            }}
                             <ArrowLeft
                                 class="size-4 transition-transform group-hover:-translate-x-1"
                             />

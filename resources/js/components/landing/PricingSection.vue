@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import { useStartStudyLink } from '@/composables/useStartStudyLink';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, Banknote, Check, FileUp, ShieldCheck } from '@lucide/vue';
 import Reveal from '@/components/landing/Reveal.vue';
 import SectionHeading from '@/components/landing/SectionHeading.vue';
 import { Button } from '@/components/ui/button';
-import { create as createStudy } from '@/routes/studies';
 
 const { formattedPrice, draftDurationDays } = defineProps<{
     formattedPrice: string;
@@ -36,6 +36,8 @@ const paymentSteps = [
         text: 'ثم أنهِ الدراسة وحمّل التقرير',
     },
 ];
+
+const startStudy = useStartStudyLink();
 </script>
 
 <template>
@@ -98,8 +100,12 @@ const paymentSteps = [
                             class="group mt-10 h-12 w-full px-8 text-base shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 sm:w-auto"
                             as-child
                         >
-                            <Link :href="createStudy()">
-                                ابدأ دراسة الجدوى
+                            <Link :href="startStudy.href">
+                                {{
+                                    startStudy.isAdmin
+                                        ? 'الانتقال إلى لوحة الإدارة'
+                                        : 'ابدأ دراسة الجدوى'
+                                }}
                                 <ArrowLeft
                                     class="size-4 transition-transform group-hover:-translate-x-1"
                                 />

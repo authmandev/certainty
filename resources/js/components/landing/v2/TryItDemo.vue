@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useStartStudyLink } from '@/composables/useStartStudyLink';
 import { Link } from '@inertiajs/vue3';
 import {
     ArrowLeft,
@@ -26,7 +27,6 @@ import {
     formatNumber,
     formatPercent,
 } from '@/lib/format';
-import { create as createStudy } from '@/routes/studies';
 
 const { currency } = defineProps<{
     currency: string;
@@ -207,6 +207,8 @@ const outlook = computed(() => {
         tone: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
     };
 });
+
+const startStudy = useStartStudyLink();
 </script>
 
 <template>
@@ -474,8 +476,12 @@ const outlook = computed(() => {
                             class="group h-11 w-full shrink-0 px-6 shadow-lg shadow-primary/25 sm:w-auto"
                             as-child
                         >
-                            <Link :href="createStudy()">
-                                احصل على الدراسة الكاملة
+                            <Link :href="startStudy.href">
+                                {{
+                                    startStudy.isAdmin
+                                        ? 'الانتقال إلى لوحة الإدارة'
+                                        : 'احصل على الدراسة الكاملة'
+                                }}
                                 <ArrowLeft
                                     class="size-4 transition-transform group-hover:-translate-x-1"
                                 />

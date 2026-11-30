@@ -1,15 +1,17 @@
 <script setup lang="ts">
+import { useStartStudyLink } from '@/composables/useStartStudyLink';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft, CalendarRange, FileCheck2, Wallet } from '@lucide/vue';
 import HeroDashboard from '@/components/landing/HeroDashboard.vue';
 import { Button } from '@/components/ui/button';
-import { create as createStudy } from '@/routes/studies';
 
 const highlights = [
     { icon: CalendarRange, text: 'توقعات مالية حتى 15 سنة' },
     { icon: FileCheck2, text: 'قائمة الدخل والتدفقات والميزانية' },
     { icon: Wallet, text: 'ابدأ مجانًا وادفع قبل إصدار التقرير' },
 ];
+
+const startStudy = useStartStudyLink();
 </script>
 
 <template>
@@ -76,8 +78,12 @@ const highlights = [
                         class="group h-12 w-full px-7 text-base shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 sm:w-auto"
                         as-child
                     >
-                        <Link :href="createStudy()">
-                            ابدأ دراسة الجدوى
+                        <Link :href="startStudy.href">
+                            {{
+                                startStudy.isAdmin
+                                    ? 'الانتقال إلى لوحة الإدارة'
+                                    : 'ابدأ دراسة الجدوى'
+                            }}
                             <ArrowLeft
                                 class="size-4 transition-transform group-hover:-translate-x-1"
                             />
