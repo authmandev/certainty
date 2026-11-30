@@ -56,3 +56,14 @@ export function formatFileSize(bytes: number): string {
         ? `${formatNumber(bytes / (1024 * 1024), 1)} ميجابايت`
         : `${formatNumber(Math.max(1, Math.round(bytes / 1024)))} كيلوبايت`;
 }
+
+/**
+ * The localized symbol of a currency code, such as "ر.س." for SAR.
+ */
+export function currencySymbol(currency: string): string {
+    return (
+        new Intl.NumberFormat(LOCALE, { style: 'currency', currency })
+            .formatToParts(0)
+            .find((part) => part.type === 'currency')?.value ?? currency
+    );
+}
