@@ -1,0 +1,778 @@
+<title>عرض صفحات الهبوط</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: one slide on screen at a time (presenter deck, RTL); on phones the slides stack and scroll. */
+:root {
+  --ground: oklch(0.985 0.005 205);
+  --surface: oklch(1 0 0);
+  --ink: oklch(0.22 0.02 215);
+  --muted: oklch(0.48 0.02 215);
+  --line: oklch(0.9 0.012 205);
+  --teal: oklch(0.48 0.09 205);
+  --teal-soft: oklch(0.95 0.025 200);
+  --gold: oklch(0.72 0.14 75);
+  --gold-soft: oklch(0.96 0.04 85);
+  --font-display: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.55rem;
+  --step-3: 2.1rem;
+  --step-4: clamp(2.2rem, 4.4vw, 3.4rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: oklch(0.17 0.012 215);
+    --surface: oklch(0.21 0.015 215);
+    --ink: oklch(0.95 0.008 205);
+    --muted: oklch(0.72 0.015 210);
+    --line: oklch(0.32 0.015 215);
+    --teal: oklch(0.74 0.11 195);
+    --teal-soft: oklch(0.27 0.04 205);
+    --gold: oklch(0.82 0.13 80);
+    --gold-soft: oklch(0.28 0.04 80);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: oklch(0.17 0.012 215);
+  --surface: oklch(0.21 0.015 215);
+  --ink: oklch(0.95 0.008 205);
+  --muted: oklch(0.72 0.015 210);
+  --line: oklch(0.32 0.015 215);
+  --teal: oklch(0.74 0.11 195);
+  --teal-soft: oklch(0.27 0.04 205);
+  --gold: oklch(0.82 0.13 80);
+  --gold-soft: oklch(0.28 0.04 80);
+}
+
+* { box-sizing: border-box; }
+html { direction: rtl; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.75;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.3; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- deck shell ---------- */
+.deck { position: relative; }
+.slide {
+  min-height: 100dvh;
+  padding-block: 4.5rem 6rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  align-content: center;
+  border-bottom: 1px solid var(--line);
+}
+.slide-inner { width: min(1080px, 100%); margin-inline: auto; display: grid; gap: 2rem; }
+
+.js .slide { display: none; }
+.js .slide.is-active { display: grid; animation: enter .35s ease both; }
+@keyframes enter { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .js .slide.is-active { animation: none; } }
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: .85rem;
+  letter-spacing: .02em;
+  color: var(--teal);
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.eyebrow .tag {
+  background: var(--teal-soft); color: var(--teal);
+  padding: .1rem .6rem; border-radius: 999px; font-size: .8rem;
+}
+.eyebrow .tag.new { background: var(--gold-soft); color: var(--ink); }
+h1 { font-size: var(--step-4); font-weight: 700; }
+h2 { font-size: var(--step-3); font-weight: 600; }
+h3 { font-size: var(--step-1); font-weight: 600; }
+.lead { font-size: var(--step-1); color: var(--muted); max-width: 60ch; }
+
+/* Quoted on-page headline */
+.quote {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  border-inline-start: 4px solid var(--gold);
+  padding-inline-start: 1rem;
+  max-width: 34ch;
+}
+.quote small { display: block; font-family: var(--font-body); font-size: .9rem; font-weight: 400; color: var(--muted); margin-top: .35rem; }
+
+/* Two-column: what the visitor sees / why it matters */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.5rem; display: grid; gap: .8rem; align-content: start; }
+.panel h3 { font-size: 1rem; color: var(--muted); font-weight: 500; }
+.panel.biz { background: var(--teal-soft); border-color: transparent; }
+.panel.biz h3 { color: var(--teal); }
+.dots { display: grid; gap: .55rem; }
+.dots li { position: relative; padding-inline-start: 1.2rem; }
+.dots li::before { content: ""; position: absolute; inset-inline-start: 0; top: .72em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--teal); }
+.panel.biz .dots li::before { background: var(--gold); }
+
+/* Cover */
+.cover h1 span { color: var(--teal); }
+.urls { display: flex; flex-wrap: wrap; gap: .75rem; }
+.url { font-family: ui-monospace, Consolas, monospace; direction: ltr; background: var(--surface); border: 1px solid var(--line); padding: .35rem .8rem; border-radius: 8px; font-size: .95rem; }
+.agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.agenda li { border-top: 2px solid var(--line); padding-top: .8rem; display: grid; gap: .25rem; }
+.agenda b { font-family: var(--font-display); font-weight: 600; }
+.agenda span { color: var(--muted); font-size: .95rem; }
+
+/* Funnel */
+.funnel { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; counter-reset: f; }
+.funnel li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; display: grid; gap: .3rem; position: relative; }
+.funnel li b { font-family: var(--font-display); font-weight: 600; }
+.funnel li span { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.funnel li.money { background: var(--gold-soft); border-color: transparent; }
+.facts { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+.fact b { display: block; font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; color: var(--teal); font-variant-numeric: tabular-nums; }
+.fact span { color: var(--muted); }
+
+/* Page map */
+.map { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+.map li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; display: grid; gap: .2rem; }
+.map li i { font-style: normal; font-family: var(--font-display); color: var(--teal); font-size: .85rem; }
+.map li b { font-family: var(--font-display); font-weight: 600; }
+.map li span { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+/* Steps strip */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.steps li { display: grid; gap: .3rem; padding: .8rem; border-radius: 10px; background: var(--ground); border: 1px solid var(--line); font-size: .92rem; }
+.steps li i { font-style: normal; font-family: var(--font-display); color: var(--teal); }
+
+/* Divider slide */
+.divider { background: var(--teal); color: oklch(0.98 0.01 200); }
+.divider .eyebrow, .divider .lead { color: oklch(0.92 0.03 200); }
+.divider .eyebrow .tag { background: var(--gold); color: oklch(0.2 0.03 215); }
+:root[data-theme="dark"] .divider { background: var(--teal-soft); color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .divider { background: var(--teal-soft); color: var(--ink); } }
+:root[data-theme="dark"] .divider .eyebrow, :root[data-theme="dark"] .divider .lead { color: var(--muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .divider .eyebrow, :root:not([data-theme="light"]) .divider .lead { color: var(--muted); } }
+.client-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.client-notes li { border-top: 2px solid currentColor; padding-top: .8rem; font-family: var(--font-display); font-size: var(--step-1); font-weight: 500; }
+
+/* Comparison */
+.compare-wrap { overflow-x: auto; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; min-width: 560px; }
+.col { display: grid; gap: .5rem; align-content: start; }
+.col h3 { font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.col h3 .url { font-size: .8rem; padding: .1rem .5rem; }
+.row { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .9rem; display: flex; justify-content: space-between; gap: .75rem; }
+.row em { font-style: normal; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.row.same { opacity: .7; }
+.row.changed { border-color: var(--gold); background: var(--gold-soft); }
+.row.gone { border-style: dashed; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 1.25rem; color: var(--muted); font-size: .9rem; }
+.legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-inline-end: .4rem; vertical-align: -1px; border: 1px solid var(--line); background: var(--surface); }
+.legend .l-changed::before { background: var(--gold-soft); border-color: var(--gold); }
+.legend .l-gone::before { border-style: dashed; }
+
+/* Before / after */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.ba .panel h3 { display: flex; gap: .5rem; align-items: center; }
+.ba .panel.after { border-color: var(--gold); }
+.ba .panel.after h3 { color: var(--ink); }
+
+/* Notice */
+.notice { border: 1px dashed var(--gold); border-radius: 12px; padding: 1rem 1.2rem; display: grid; gap: .25rem; }
+.notice b { font-family: var(--font-display); font-weight: 600; }
+.notice span { color: var(--muted); }
+
+/* Summary */
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.verdict .panel b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; }
+.questions { display: grid; gap: .75rem; counter-reset: q; }
+.questions li { counter-increment: q; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.questions li::before { content: counter(q); font-family: var(--font-display); font-weight: 600; color: var(--gold); font-size: var(--step-2); line-height: 1; }
+.questions b { font-family: var(--font-display); font-weight: 600; display: block; }
+.questions span { color: var(--muted); }
+
+/* Speaker notes */
+.notes { display: none; background: var(--gold-soft); border-radius: 12px; padding: .9rem 1.1rem; font-size: .95rem; }
+.notes::before { content: "ملاحظة للمقدّم: "; font-family: var(--font-display); font-weight: 600; }
+.show-notes .notes { display: block; }
+
+/* Controls */
+.controls {
+  position: fixed; inset: auto 0 0 0; z-index: 5;
+  padding-block: .6rem calc(.6rem + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: color-mix(in oklab, var(--ground) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+  display: none; align-items: center; gap: .75rem;
+}
+.js .controls { display: flex; }
+.progress { flex: 1; height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .3s ease; }
+.counter { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; min-width: 4.5rem; text-align: center; }
+.controls button {
+  font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: .35rem .8rem; cursor: pointer;
+}
+.controls button:hover { border-color: var(--teal); }
+.controls button[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); }
+button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: .8rem; }
+
+/* Phones: no presenter mode, slides stack */
+@media (max-width: 760px) {
+  .js .slide { display: grid; animation: none; }
+  .js .controls { display: none; }
+  .slide { min-height: 0; padding-block: 3rem; }
+  .split, .ba, .verdict, .agenda, .client-notes { grid-template-columns: 1fr; }
+  .funnel, .steps { grid-template-columns: 1fr 1fr; }
+  .map { grid-template-columns: 1fr 1fr; }
+  .notes { display: block; }
+}
+@media (max-width: 420px) {
+  .map, .funnel, .steps { grid-template-columns: 1fr; }
+}
+</style>
+
+<main class="deck" id="deck">
+
+  <!-- 1. Cover -->
+  <section class="slide cover" data-title="الغلاف">
+    <div class="slide-inner">
+      <p class="eyebrow">Certainty · عرض تجريبي</p>
+      <h1>صفحتا الهبوط:<br><span>ماذا تقول كل صفحة للزائر، ولماذا</span></h1>
+      <p class="lead">جولة سريعة على الصفحة الرئيسية الحالية، ثم ما الذي غيّرته الصفحة الجديدة بناءً على ملاحظات العميل.</p>
+      <div class="urls"><span class="url">certainty / </span><span class="url">certainty /landing-page2</span></div>
+      <ol class="agenda">
+        <li><b>الهدف من الصفحة</b><span>ماذا نريد من الزائر أن يفعل</span></li>
+        <li><b>الصفحة الرئيسية</b><span>ثمانية أقسام، قسمًا قسمًا</span></li>
+        <li><b>الصفحة الجديدة</b><span>الفروقات، ثم أسئلة للقرار</span></li>
+      </ol>
+      <aside class="notes">افتح الصفحتين في المتصفح بجانب هذا العرض. استخدم السهم الأيسر للانتقال للأمام، ومفتاح N لإخفاء هذه الملاحظات.</aside>
+    </div>
+  </section>
+
+  <!-- 2. Goal / funnel -->
+  <section class="slide" data-title="الهدف">
+    <div class="slide-inner">
+      <p class="eyebrow">قبل أن نبدأ</p>
+      <h2>صفحة الهبوط لها مهمة واحدة: أن يبدأ الزائر دراسته</h2>
+      <p class="lead">نبيع منتجًا واحدًا: دراسة جدوى مالية كاملة لمشروع واحد. كل قسم في الصفحة يخدم خطوة من هذه الرحلة.</p>
+      <ol class="funnel">
+        <li><b>يفهم</b><span>ما هذه المنصة وما الذي سأحصل عليه؟</span></li>
+        <li><b>يقتنع</b><span>النتائج مفيدة لقراري أو لتمويلي</span></li>
+        <li><b>يطمئن</b><span>الخطوات واضحة والسعر معروف</span></li>
+        <li><b>يبدأ مجانًا</b><span>ينشئ حسابًا ويدخل بياناته دون دفع</span></li>
+        <li class="money"><b>يدفع</b><span>بالتحويل البنكي قبل إصدار التقرير فقط</span></li>
+      </ol>
+      <div class="facts">
+        <div class="fact"><b>1,200 ريال</b><span>سعر واحد لكل دراسة، بلا اشتراك</span></div>
+        <div class="fact"><b>60 يومًا</b><span>لإكمال بيانات الدراسة</span></div>
+        <div class="fact"><b>حتى 15 سنة</b><span>من التوقعات المالية</span></div>
+      </div>
+      <aside class="notes">الفكرة التجارية الأهم: العميل لا يدفع ليبدأ، بل يدفع ليحصل على التقرير. هذا يخفض حاجز الدخول ويجعل الدفع يأتي بعد أن يرى قيمة المنتج. السعر والمدة قابلان للتغيير من الإعدادات ويتحدّثان في الصفحتين تلقائيًا.</aside>
+    </div>
+  </section>
+
+  <!-- 3. Main page map -->
+  <section class="slide" data-title="خريطة الصفحة الرئيسية">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الصفحة الرئيسية</span> الصفحة من أعلى إلى أسفل</p>
+      <h2>ثمانية أقسام، بترتيب رحلة الزائر</h2>
+      <ol class="map">
+        <li><i>1</i><b>الواجهة الأولى</b><span>الوعد الأساسي وزر البدء</span></li>
+        <li><i>2</i><b>المزايا</b><span>ماذا تحسب المنصة لك</span></li>
+        <li><i>3</i><b>كيف تعمل</b><span>خمس خطوات حتى التقرير</span></li>
+        <li><i>4</i><b>معاينة المنصة</b><span>شكل الدراسة من الداخل</span></li>
+        <li><i>5</i><b>التقرير النهائي</b><span>ما الذي يدفع العميل مقابله</span></li>
+        <li><i>6</i><b>الأسعار</b><span>سعر واحد وطريقة الدفع</span></li>
+        <li><i>7</i><b>الأسئلة الشائعة</b><span>الرد على المخاوف قبل أن تُسأل</span></li>
+        <li><i>8</i><b>الدعوة الأخيرة</b><span>فرصة أخيرة للبدء</span></li>
+      </ol>
+      <aside class="notes">الترتيب مقصود: نشرح أولًا، ثم نُري، ثم نطمئن بالسعر والأسئلة، ثم نطلب القرار.</aside>
+    </div>
+  </section>
+
+  <!-- 4. Hero -->
+  <section class="slide" data-title="الواجهة الأولى">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 1 من 8</span> الواجهة الأولى</p>
+      <p class="quote">حوّل فكرة مشروعك إلى قرار مبني على أرقام<small>العنوان الذي يراه الزائر أول ما يدخل</small></p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>وصف قصير: أدخل بياناتك خطوة بخطوة وشاهد أرباحك وفترة استرداد رأس المال تتشكل، ثم احصل على تقرير بقوائمه المالية جاهز للشركاء والممولين.</li>
+            <li>زر «ابدأ دراسة الجدوى» وزر «شاهد كيف تعمل».</li>
+            <li>ثلاث نقاط: ابدأ مجانًا وادفع قبل التقرير، توقعات حتى 15 سنة، القوائم المالية الثلاث.</li>
+            <li>لوحة أرقام ورسوم توضيحية بجانب النص.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>نبيع «القرار» لا «البرنامج»: صاحب المشروع يريد أن يعرف هل يستثمر أم لا.</li>
+            <li>عبارة «ابدأ مجانًا» في أول شاشة تزيل أكبر عائق: الخوف من الدفع قبل التجربة.</li>
+            <li>ذكر الممولين والشركاء يخاطب من يحتاج الدراسة لطلب تمويل.</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">إذا دخل موظف من الإدارة، يتحول زر البدء تلقائيًا إلى «الانتقال إلى لوحة الإدارة»، لأن الإدارة لا تنشئ دراسات.</aside>
+    </div>
+  </section>
+
+  <!-- 5. Features -->
+  <section class="slide" data-title="المزايا">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 2 من 8</span> المزايا</p>
+      <p class="quote">كل ما تحتاجه لدراسة جدوى مالية متكاملة</p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>مربع تفاعلي صغير: يحرّك سعر المنتج فيتغير الإيراد والربح الشهري أمامه.</li>
+            <li>توقعات متعددة السنوات حتى 15 سنة مع نمو المبيعات.</li>
+            <li>القوائم المالية الثلاث لكل سنة: الدخل، والتدفقات النقدية، والميزانية، وتصل في التقرير النهائي.</li>
+            <li>تسعير مبني على التكلفة: سعر التعادل وهامش الربح وفترة استرداد رأس المال.</li>
+            <li>تقرير PDF احترافي بهوية Certainty.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>يحوّل مصطلحات محاسبية معقدة إلى نتائج يفهمها صاحب المشروع: كم سأربح، ومتى أسترد مالي.</li>
+            <li>التجربة التفاعلية تثبت أن المنصة «تحسب فعلًا» وليست نموذجًا يُملأ فقط.</li>
+            <li>يبرر السعر: الزائر يرى حجم ما سيحصل عليه.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How it works -->
+  <section class="slide" data-title="كيف تعمل">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 3 من 8</span> كيف تعمل</p>
+      <p class="quote">من الفكرة إلى تقرير جدوى نهائي في خمس خطوات</p>
+      <ol class="steps">
+        <li><i>1</i>أنشئ حسابك في دقيقة</li>
+        <li><i>2</i>أدخل بيانات مشروعك على مراحل، وتقدّمك محفوظ</li>
+        <li><i>3</i>حوّل الرسوم بنكيًا برقم مرجع</li>
+        <li><i>4</i>ارفع صورة الإيصال من صفحة الدراسة</li>
+        <li><i>5</i>بعد اعتماد الدفع، حمّل التقرير</li>
+      </ol>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>الخطوات الخمس في شريط، وعند المرور على كل خطوة تظهر صورة توضح شكلها.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>الدفع بالتحويل البنكي غير مألوف لكثير من المنصات، لذلك نشرحه مسبقًا حتى لا يتفاجأ العميل.</li>
+            <li>يوضح أن العميل يكمل بياناته أثناء مراجعة الدفع، فلا وقت ضائع.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Preview -->
+  <section class="slide" data-title="معاينة المنصة">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 4 من 8</span> معاينة المنصة</p>
+      <p class="quote">نتائج مالية واضحة أثناء إعداد دراستك</p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>صورة لدراسة حقيقية الشكل لمشروع مثالي: «مقهى مختص».</li>
+            <li>مراحل الدراسة ونسبة الإكمال على الجانب.</li>
+            <li>نفس ما يراه العميل أثناء الإدخال: متوسط الربح السنوي، إجمالي رأس المال، مدة الاسترداد، الحصة السوقية، وجدول الربحية حسب السنة.</li>
+            <li>مكتوب عليها بوضوح «مثال توضيحي».</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>الزائر يرى المنتج قبل أن يسجّل، فتقل الشكوك.</li>
+            <li>كل ما يظهر هنا موجود فعلًا في الدراسة، والقوائم المالية الكاملة تُترك للتقرير المدفوع.</li>
+            <li>اختيار مقهى كمثال قريب من الواقع لشريحة كبيرة من رواد الأعمال.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Report -->
+  <section class="slide" data-title="التقرير النهائي">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 5 من 8</span> التقرير النهائي</p>
+      <p class="quote">تقرير جدوى بمظهر احترافي، جاهز للممولين والشركاء</p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>صفحات من التقرير: الغلاف، ورسم الربحية السنوية، وقائمة الدخل.</li>
+            <li>قائمة بمحتوى التقرير: نبذة المشروع، دراسة السوق والمنافسين، التكاليف والقروض والرواتب، المبيعات، القوائم المالية، تحليل SWOT.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>هذا هو المنتج الذي يدفع العميل مقابله، لذلك نعرضه بوضوح قبل قسم السعر مباشرة.</li>
+            <li>التقرير يُحفظ بنسخة ثابتة لا تتغير بعد إصداره، وهذا يعطيه مصداقية أمام البنك أو الممول.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Pricing -->
+  <section class="slide" data-title="الأسعار">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 6 من 8</span> الأسعار</p>
+      <p class="quote">سعر واحد واضح لكل دراسة<small>بدون اشتراكات أو رسوم خفية</small></p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>بطاقة سعر واحدة: 1,200 ريال، دفعة واحدة لكل دراسة، و60 يومًا لإكمال البيانات.</li>
+            <li>شرح الدفع بالتحويل البنكي: حوّل، ارفع الإيصال، نراجع ونعتمد.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>سعر واحد يعني قرار شراء أسهل: لا مقارنة بين باقات.</li>
+            <li>«ادفع لكل دراسة» يناسب من يحتاج دراسة واحدة، ويفتح الباب لمن يحتاج أكثر من دراسة.</li>
+            <li>مراجعة الإيصال يدويًا تحمي من التحويلات غير المكتملة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="slide" data-title="الأسئلة الشائعة">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 7 من 8</span> الأسئلة الشائعة</p>
+      <h2>سبعة أسئلة، كل سؤال يرد على تردد محتمل قبل الشراء</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>الأسئلة</h3>
+          <ul class="dots">
+            <li>هل أحتاج إلى الدفع قبل البدء؟ لا.</li>
+            <li>كيف أدفع؟ تحويل بنكي ورفع الإيصال.</li>
+            <li>كم من الوقت لدي؟ 60 يومًا، وتمكن مراسلتنا للتمديد.</li>
+            <li>هل يمكنني إنشاء أكثر من دراسة؟ نعم، لكل دراسة رسومها.</li>
+            <li>هل أعدّل بعد إصدار التقرير؟ عند مشكلة تقنية يعيد فريقنا فتحها.</li>
+            <li>هل هي رأي محاسبي معتمد؟ لا.</li>
+            <li>هل بياناتي محمية؟ نعم.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>يقلل الأسئلة المتكررة على فريق الدعم.</li>
+            <li>سؤال «ليست رأيًا محاسبيًا معتمدًا» يحمي الشركة قانونيًا ويضبط توقعات العميل.</li>
+            <li>بيانات التواصل تظهر أسفل الأسئلة لمن يحتاج ردًا مباشرًا.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Final CTA -->
+  <section class="slide" data-title="الدعوة الأخيرة">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">الرئيسية · 8 من 8</span> الدعوة الأخيرة</p>
+      <p class="quote">جاهز لاختبار جدوى فكرتك بالأرقام؟<small>ابدأ دراستك الآن مجانًا، وادفع فقط عندما تكون جاهزًا لإصدار التقرير النهائي.</small></p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>زر «ابدأ دراسة الجدوى» وزر «إنشاء حساب».</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>لماذا هو مهم للعمل</h3>
+          <ul class="dots">
+            <li>من وصل إلى آخر الصفحة مهتم فعلًا، فنعطيه زر البدء دون أن يعود للأعلى.</li>
+            <li>نكرر وعد «ابدأ مجانًا» لأنه أقوى سبب للتسجيل.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Divider: why v2 -->
+  <section class="slide divider" data-title="الصفحة الجديدة">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag">جديد</span> /landing-page2</p>
+      <h1>الصفحة الجديدة: من «نشرح» إلى «نُري ونجرّب»</h1>
+      <p class="lead">بُنيت من ملاحظات العميل على الصفحة الحالية. الصفحة الرئيسية لم تتغير، والجديدة تعمل على رابط منفصل للمقارنة.</p>
+      <ul class="client-notes">
+        <li>الشاشة الأولى تبيع المنتج الواحد وفوائده</li>
+        <li>الصفحة تتحرك وتعرض المنتج من أول لحظة</li>
+        <li>الزائر يجرّب المنتج في الصفحة نفسها بدل التنقل بين الصفحات</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 13. Structure comparison -->
+  <section class="slide" data-title="مقارنة الترتيب">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag new">مقارنة</span> ترتيب الأقسام</p>
+      <h2>نفس النهاية، بداية ووسط مختلفان</h2>
+      <div class="compare-wrap">
+        <div class="compare">
+          <div class="col">
+            <h3>الصفحة الرئيسية <span class="url">/</span></h3>
+            <div class="row changed">الواجهة الأولى</div>
+            <div class="row changed">المزايا</div>
+            <div class="row gone">كيف تعمل <em>أُزيل</em></div>
+            <div class="row gone">معاينة المنصة <em>دُمج</em></div>
+            <div class="row gone">التقرير النهائي <em>دُمج في المزايا</em></div>
+            <div class="row same">الأسعار</div>
+            <div class="row same">الأسئلة الشائعة</div>
+            <div class="row same">الدعوة الأخيرة</div>
+          </div>
+          <div class="col">
+            <h3>الصفحة الجديدة <span class="url">/landing-page2</span></h3>
+            <div class="row changed">واجهة متحركة تعرض المنتج <em>مُعاد</em></div>
+            <div class="row changed">مزايا تتغير مع التمرير <em>مُعاد</em></div>
+            <div class="row changed">شاهدها تعمل <em>جديد</em></div>
+            <div class="row changed">جرّبها الآن بأرقامك <em>جديد</em></div>
+            <div class="row same">الأسعار</div>
+            <div class="row same">الأسئلة الشائعة</div>
+            <div class="row same">الدعوة الأخيرة</div>
+            <div class="row changed">شريط عرض ثابت أسفل الشاشة <em>جديد</em></div>
+          </div>
+        </div>
+      </div>
+      <p class="legend"><span class="l-changed">جديد أو مختلف</span><span>كما هو</span><span class="l-gone">لم يعد قسمًا مستقلًا</span></p>
+      <aside class="notes">الأسعار والأسئلة والدعوة الأخيرة هي نفسها حرفيًا في الصفحتين، وأي تعديل على السعر أو الأسئلة يظهر في الاثنتين معًا.</aside>
+    </div>
+  </section>
+
+  <!-- 14. Hero diff -->
+  <section class="slide" data-title="الفرق: الواجهة الأولى">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag new">الفرق 1</span> الواجهة الأولى</p>
+      <div class="ba">
+        <div class="panel">
+          <h3>الرئيسية</h3>
+          <p class="quote">حوّل فكرة مشروعك إلى قرار مبني على أرقام</p>
+          <ul class="dots">
+            <li>صورة ثابتة للوحة الأرقام.</li>
+            <li>السعر يظهر لاحقًا في قسم الأسعار.</li>
+          </ul>
+        </div>
+        <div class="panel after">
+          <h3>الجديدة</h3>
+          <p class="quote">اعرف هل سيربح مشروعك قبل أن تستثمر فيه</p>
+          <ul class="dots">
+            <li>«فيديو» متحرك للمنتج: تُكتب الأرقام، تنمو الرسوم، ثم يظهر التقرير جاهزًا. يمكن إيقافه.</li>
+            <li>السعر في أول شاشة: «دراسة جدوى مالية كاملة بسعر واحد».</li>
+            <li>زر «ابدأ دراستك الآن» وزر «جرّبها بأرقامك».</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel biz">
+        <h3>المعنى التجاري</h3>
+        <ul class="dots">
+          <li>العنوان الجديد يخاطب خوف الخسارة: «قبل أن تستثمر»، وهو دافع شراء أقوى من وصف الأداة.</li>
+          <li>إظهار السعر مبكرًا يجذب من هو جاد ويقلل المفاجأة لاحقًا.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Benefits scroller -->
+  <section class="slide" data-title="الفرق: المزايا">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag new">الفرق 2</span> المزايا تتغير مع التمرير</p>
+      <p class="quote">كل ما يحتاجه قرارك الاستثماري في دراسة واحدة</p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما الذي تغيّر</h3>
+          <ul class="dots">
+            <li>بدل بطاقات متفرقة، شاشة واحدة للمنتج تتبدل أمام الزائر وهو يمرر: التوقعات، القوائم المالية، التسعير والتمويل، التقرير.</li>
+            <li>على الجوال تظهر كتبويبات يختار منها الزائر.</li>
+            <li>قسم «التقرير» صار جزءًا من هنا بدل قسم مستقل، ويوضح أن القوائم المالية تصل في التقرير النهائي.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>المعنى التجاري</h3>
+          <ul class="dots">
+            <li>كل فائدة تُعرض مع شكلها في المنتج، فيربط الزائر الوعد بالدليل.</li>
+            <li>يضيف معلومة التمويل: كيف يتوزع رأس المال بين تمويل ذاتي وقروض، وهي تهم من يطلب تمويلًا.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Editor walkthrough -->
+  <section class="slide" data-title="الفرق: شاهدها تعمل">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag new">الفرق 3 · جديد</span> شاهدها تعمل</p>
+      <p class="quote">أدخل رقمًا واحدًا، وشاهد دراستك تتحدث</p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>عرض متحرك لشاشة إدخال الدراسة نفسها، بمراحلها الخمس.</li>
+            <li>مؤشر يكتب الأرقام، تظهر «تم الحفظ»، ويُعاد حساب الملخص المالي.</li>
+            <li>ثلاثة مقاطع: التكاليف، المبيعات، «ماذا لو زادت مبيعاتك؟».</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>المعنى التجاري</h3>
+          <ul class="dots">
+            <li>يجيب عن سؤال صامت: «هل هي صعبة الاستخدام؟» قبل أن يسأله الزائر.</li>
+            <li>الحفظ التلقائي يطمئن من يخشى ضياع بياناته.</li>
+            <li>يحل محل قسمي «كيف تعمل» و«معاينة المنصة».</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Try it -->
+  <section class="slide" data-title="الفرق: جرّبها الآن">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag new">الفرق 4 · جديد</span> جرّبها الآن</p>
+      <p class="quote">حرّك الأرقام وشاهد مشروعك يتغير أمامك<small>بدون حساب وبدون تسجيل</small></p>
+      <div class="split">
+        <div class="panel">
+          <h3>ما يراه الزائر</h3>
+          <ul class="dots">
+            <li>أمثلة جاهزة: مقهى، متجر إلكتروني، مطعم، ورشة صيانة.</li>
+            <li>يحرّك: رأس المال، الإيرادات الشهرية، التكاليف، نسبة النمو، نسبة القرض.</li>
+            <li>يرى فورًا: متوسط صافي الربح، هامش الربح، مدة الاسترداد، وتوزيع التمويل.</li>
+            <li>زر «احصل على الدراسة الكاملة».</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>المعنى التجاري</h3>
+          <ul class="dots">
+            <li>الزائر الذي يجرّب أرقامه بنفسه أقرب للشراء من الذي يقرأ فقط.</li>
+            <li>يعطيه طعم النتيجة، والدراسة الكاملة تعطيه التفاصيل حتى 15 سنة مع التقرير.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice">
+        <b>تنبيه مهم للعرض</b>
+        <span>أرقام هذه التجربة تقديرية من حساب مبسط، وليست محرك الحسابات الفعلي للدراسة. كل مكان تظهر فيه مكتوب عليه «مثال توضيحي».</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. Sticky bar -->
+  <section class="slide" data-title="الفرق: شريط العرض">
+    <div class="slide-inner">
+      <p class="eyebrow"><span class="tag new">الفرق 5 · جديد</span> شريط العرض الثابت</p>
+      <p class="quote">دراسة جدوى كاملة · 1,200 ريال · ابدأ مجانًا<small>شريط صغير أسفل الشاشة مع زر «ابدأ الآن»</small></p>
+      <div class="split">
+        <div class="panel">
+          <h3>متى يظهر</h3>
+          <ul class="dots">
+            <li>بعد أن يتجاوز الزائر الشاشة الأولى.</li>
+            <li>يختفي قرب الدعوة الأخيرة حتى لا يتكرر الزر، ولا يغطي عرض المزايا.</li>
+          </ul>
+        </div>
+        <div class="panel biz">
+          <h3>المعنى التجاري</h3>
+          <ul class="dots">
+            <li>العرض الواحد يبقى على بعد ضغطة في أي لحظة يقتنع فيها الزائر.</li>
+            <li>مفيد على الجوال حيث الصفحة طويلة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19. Summary & decisions -->
+  <section class="slide" data-title="الخلاصة">
+    <div class="slide-inner">
+      <p class="eyebrow">الخلاصة</p>
+      <div class="verdict">
+        <div class="panel"><h3>الصفحة الرئيسية</h3><b>تشرح وتطمئن</b><span>مناسبة لمن يريد فهم الخطوات والدفع بالتفصيل قبل البدء.</span></div>
+        <div class="panel biz"><h3>الصفحة الجديدة</h3><b>تُري وتُجرّب</b><span>مناسبة لمن يقرر بعد أن يرى المنتج ويجرّب أرقامه.</span></div>
+      </div>
+      <h2>أسئلة للقرار في هذا الاجتماع</h2>
+      <ol class="questions">
+        <li><div><b>هل تحل الصفحة الجديدة محل الرئيسية؟ ومتى؟</b><span>حاليًا تعمل على رابط منفصل فقط، والرئيسية لم تتغير.</span></div></li>
+        <li><div><b>هل الأرقام التقديرية في «جرّبها الآن» مقبولة؟</b><span>البديل: ربطها بمحرك الحسابات الفعلي، وهذا عمل إضافي.</span></div></li>
+        <li><div><b>هل نقارن الصفحتين على زوار حقيقيين قبل القرار؟</b><span>نوجّه جزءًا من الزوار لكل صفحة ونقارن عدد من يبدأ دراسة.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="التنقل بين الشرائح">
+  <button type="button" id="prev" aria-label="الشريحة السابقة">السابق</button>
+  <span class="counter" id="counter" aria-live="polite">1 / 19</span>
+  <button type="button" id="next" aria-label="الشريحة التالية">التالي</button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <span class="hint">الأسهم للتنقل · N للملاحظات</span>
+  <button type="button" id="notes" aria-pressed="false">ملاحظات المقدّم</button>
+</nav>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var bar = document.getElementById('bar');
+  var notesBtn = document.getElementById('notes');
+  var i = 0;
+
+  function fromHash() {
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    return isNaN(n) ? 0 : Math.min(Math.max(n - 1, 0), slides.length - 1);
+  }
+  function show(n) {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  function toggleNotes() {
+    var on = !document.body.classList.contains('show-notes');
+    document.body.classList.toggle('show-notes', on);
+    notesBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+  document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+  notesBtn.addEventListener('click', toggleNotes);
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    // RTL deck: left arrow moves forward.
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N' || e.key === 'ى') toggleNotes();
+  });
+
+  show(fromHash());
+})();
+</script>

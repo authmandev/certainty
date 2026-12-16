@@ -51,7 +51,7 @@ const startStudy = useStartStudyLink();
 
             <Reveal class="relative mt-16">
                 <div
-                    class="absolute -inset-px rounded-[2rem] bg-gradient-to-l from-primary via-teal-400 to-gold opacity-70 blur-sm"
+                    class="absolute -inset-px rounded-[2rem] bg-gradient-to-l from-primary via-glow to-gold opacity-70 blur-sm"
                     aria-hidden="true"
                 ></div>
                 <div

@@ -1,0 +1,7 @@
+/*
+ * The static build's Vite root is this folder, so Tailwind's automatic source
+ * detection would only see these few files. Point it at the whole Vue source.
+ */
+@import '../../../css/app.css';
+
+@source '../..';

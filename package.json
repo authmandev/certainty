@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vp build",
+        "build:landing-static": "vp build --config vite.static.config.ts",
         "build:ssr": "vp build && vp build --ssr",
         "dev": "vp dev",
         "check": "vp check",
@@ -34,6 +35,7 @@
         "concurrently": "^10.0.3",
         "typescript": "^5.2.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
+        "vite-plugin-singlefile": "^2.3.4",
         "vite-plus": "1.4.0",
         "vue-tsc": "^3.3.13"
     },

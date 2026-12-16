@@ -7,7 +7,7 @@ Every unanswered question, unconfirmed assumption, pending input or deferred tas
 - **Blocks** names the milestone that needs the answer. "—" means it only needs confirming.
 - When an item is resolved, update the BRD section it came from.
 
-_Last updated: 28 November 2026 (landing page v2)._
+_Last updated: 1 December 2026 (landing page v2 promoted to home; brand-colour preview)._
 
 ---
 
@@ -38,8 +38,9 @@ _Last updated: 28 November 2026 (landing page v2)._
 | OI-33 | Should account-level events (admin creation or promotion, profile changes) also be audited? The audit history is per study, covering the FR-042 actions. | Not recorded. `certainty:create-admin` is run by operators from the server shell. | — | Milestone 8, BRD FR-042 | Open |
 | OI-34 | Add a Content Security Policy. Baseline security headers are sent; a CSP is not, because the Inertia root view uses inline scripts. | Could be added at the web server, or in the app with nonces. | — | Milestone 9, BRD NFR | Open |
 | OI-30 | Review a sample final report against the old Cassandra reports. | The layout is rebuilt from the legacy `OUTPUT_PART*` markup and labels (M-03). Statements are grouped as up to five years per table, and project, market and SWOT text is included. A sample can be generated from any finalized study. | Launch | Milestone 7, BRD FR-032 | Open |
-| OI-35 | Review the second landing page (`/landing-page2`), built from the client's notes: the first screen sells the single product and its benefits, the page is motion-led from the top, and visitors try the product on the page itself. Should it replace the current home page (`/`), and when? | Live at `/landing-page2` only. `/` is unchanged. | Launch | Client notes, 28 Nov 2026 | Open |
-| OI-36 | The "try it with your numbers" demo and the animated editor walkthrough on `/landing-page2` use a simplified formula in the browser (`components/landing/v2/demoModel.ts`), not the Cassandra engine. It is labelled "مثال توضيحي". Confirm this is acceptable, or ask for real engine figures (a public, rate-limited endpoint). | Simplified 5-year projection: revenue growth, costs growing at half that rate, straight-line depreciation over 10 years, and payback interpolated within the year it is reached. | — | Client notes, 28 Nov 2026 | Open |
+| OI-35 | Review the second landing page (`/landing-page2`), built from the client's notes: the first screen sells the single product and its benefits, the page is motion-led from the top, and visitors try the product on the page itself. Should it replace the current home page (`/`), and when? | **Answered 1 Dec 2026:** it replaces the home page now. The old home page is removed. The `/landing-page2` redirect was later dropped (16 Dec 2026); `/` is the only landing page. | Launch | Client notes, 28 Nov 2026 | Done |
+| OI-38 | Review the landing page in the client's identity colours at `/landing-brand`: primary #3b455e (navy), secondary #f4c688 (sand), secondary 2 #fa7878 (coral). Should these colours replace the current teal palette on the home page, and across the whole app? | **Accepted 16 Dec 2026** for the home page: `/` now uses the `.theme-brand` tokens in `resources/css/app.css`, and `/landing-brand` is removed. In dark mode sand leads, since the navy is too dark to read on a dark page. Whether the rest of the app should follow is still open. | Launch | Client brand colours, 1 Dec 2026 | Open |
+| OI-36 | The "try it with your numbers" demo and the animated editor walkthrough on the landing page (`/`) use a simplified formula in the browser (`components/landing/v2/demoModel.ts`), not the Cassandra engine. It is labelled "مثال توضيحي". Confirm this is acceptable, or ask for real engine figures (a public, rate-limited endpoint). | Simplified 5-year projection: revenue growth, costs growing at half that rate, straight-line depreciation over 10 years, and payback interpolated within the year it is reached. | — | Client notes, 28 Nov 2026 | Open |
 
 ## 2. Content and assets (Client)
 
@@ -59,7 +60,7 @@ _Last updated: 28 November 2026 (landing page v2)._
 | OI-22 | Delete the unused starter-kit auth layouts (`AuthSimpleLayout`, `AuthCardLayout`, `AuthSplitLayout`). | Replaced by `AuthShowcaseLayout`. | — | Open |
 | OI-23 | Git housekeeping: delete merged branches, then squash-merge Milestones 3 to 9 in order (`milestone-9-release` is stacked on 8). | After each squash-merge, rebase the next branch with `git rebase --onto origin/main <old-base>`. | — | Open |
 | OI-31 | Install Chromium or Chrome for Testing on every server that renders reports, and set `LARAVEL_PDF_CHROME_BINARY`. | Steps in `docs/deployment.md` §6. Development uses Chrome for Testing in `~/.cache/chrome-for-testing`. `certainty:check-production` fails when the renderer is missing. Gotenberg and Cloudflare work with no code change. | Launch | Open |
-| OI-37 | Landing-page hydration warnings in development: `useInView` returns `true` during SSR but `false` on the first client render, so `TrendChart`, `DonutChart` and `BarChart` log class mismatches on both `/` and `/landing-page2`. | Harmless in production (Vue doesn't patch them), but the entrance state can skip. Fix: start `false` on the server too. | — | Open |
+| OI-37 | Landing-page hydration warnings in development: `useInView` returns `true` during SSR but `false` on the first client render, so `TrendChart`, `DonutChart` and `BarChart` log class mismatches on `/`. | Harmless in production (Vue doesn't patch them), but the entrance state can skip. Fix: start `false` on the server too. | — | Open |
 
 ---
 

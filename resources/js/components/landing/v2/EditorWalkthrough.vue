@@ -694,16 +694,19 @@ onUnmounted(() => {
                                         <p
                                             class="text-[10px] text-muted-foreground"
                                         >
-                                            هامش الربح
+                                            التمويل الذاتي
                                         </p>
                                         <p
                                             class="mt-1 font-display text-base font-bold sm:text-lg"
                                         >
                                             <AnimatedNumber
-                                                :value="result.profitMargin"
-                                                :decimals="1"
+                                                :value="
+                                                    Math.round(
+                                                        result.selfFinanced,
+                                                    )
+                                                "
                                                 :duration="700"
-                                            />%
+                                            />
                                         </p>
                                     </div>
                                     <div class="rounded-xl bg-primary/5 p-2.5">

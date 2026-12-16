@@ -9,15 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/composables/useAppearance';
 import { dashboard, home, login, privacy, register, terms } from '@/routes';
 
-const homeSections = [
-    { id: 'features', title: 'المزايا' },
-    { id: 'how-it-works', title: 'كيف تعمل' },
-    { id: 'preview', title: 'معاينة المنصة' },
-    { id: 'pricing', title: 'الأسعار' },
-    { id: 'faq', title: 'الأسئلة الشائعة' },
-];
-
-const landingV2Sections = [
+const sections = [
     { id: 'features', title: 'المزايا' },
     { id: 'walkthrough', title: 'شاهدها تعمل' },
     { id: 'try', title: 'جرّبها بأرقامك' },
@@ -27,14 +19,8 @@ const landingV2Sections = [
 
 const page = usePage();
 
-/**
- * The second landing page has its own sections, and its links stay on it
- * instead of jumping back to the home page.
- */
-const isLandingV2 = computed(() => page.component === 'public/LandingV2');
-const sections = computed(() =>
-    isLandingV2.value ? landingV2Sections : homeSections,
-);
+/** Section links stay on the page when it is the landing page. */
+const isLanding = computed(() => page.component === 'public/Landing');
 
 const { resolvedAppearance, updateAppearance } = useAppearance();
 const isDark = computed(() => resolvedAppearance.value === 'dark');
@@ -47,13 +33,16 @@ function toggleAppearance(): void {
 }
 
 function sectionHref(id: string): string {
-    return isLandingV2.value ? `#${id}` : `${home().url}#${id}`;
+    return isLanding.value ? `#${id}` : `${home().url}#${id}`;
 }
 </script>
 
 <template>
     <ConfigProvider dir="rtl">
-        <div class="flex min-h-svh flex-col bg-background text-foreground">
+        <div
+            class="flex min-h-svh flex-col bg-background text-foreground"
+            :class="{ 'theme-brand': isLanding }"
+        >
             <header
                 class="sticky top-0 z-50 transition-all duration-300"
                 :class="

@@ -36,3 +36,13 @@ declare module 'vue' {
         $headManager: ReturnType<typeof createHeadManager>;
     }
 }
+
+declare global {
+    /** Page props baked into the static landing page build (`vite.static.config.ts`). */
+    const __LANDING_PROPS__: {
+        price: number;
+        currency: string;
+        draftDurationDays: number;
+        contact: { email: string | null; phone: string | null };
+    };
+}

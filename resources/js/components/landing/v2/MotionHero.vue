@@ -44,8 +44,8 @@ const kpis = [
         suffix: '',
     },
     {
-        label: 'هامش الربح',
-        value: sampleIndicators.profitMargin,
+        label: 'الحصة السوقية',
+        value: sampleIndicators.marketShare,
         decimals: 1,
         suffix: '%',
     },
@@ -384,7 +384,7 @@ const startStudy = useStartStudyLink();
                 >
                     اعرف هل سيربح مشروعك
                     <span
-                        class="bg-gradient-to-l from-primary via-teal-500 to-gold bg-clip-text text-transparent"
+                        class="bg-gradient-to-l from-primary via-glow to-glow-end bg-clip-text text-transparent"
                         >قبل أن تستثمر فيه</span
                     >
                 </h1>
@@ -393,9 +393,9 @@ const startStudy = useStartStudyLink();
                     data-intro
                     class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground lg:mx-0"
                 >
-                    أدخل أرقام مشروعك، وشاهد الأرباح والتدفقات النقدية وفترة
-                    استرداد رأس المال تتشكل أمامك لحظة بلحظة، ثم احصل على تقرير
-                    جدوى احترافي جاهز للممولين والشركاء.
+                    أدخل أرقام مشروعك، وشاهد الأرباح وفترة استرداد رأس المال
+                    تتشكل أمامك لحظة بلحظة، ثم احصل على تقرير جدوى احترافي
+                    بقوائمه المالية، جاهز للممولين والشركاء.
                 </p>
 
                 <div

@@ -18,6 +18,9 @@
 
     --color-gold: var(--gold);
     --color-ink: var(--ink);
+    /* Middle and end stops of the landing page's signature gradients. */
+    --color-glow: var(--glow);
+    --color-glow-end: var(--glow-end);
 
     --animate-float: float 7s ease-in-out infinite;
     --animate-float-slow: float 9s ease-in-out infinite;
@@ -157,6 +160,8 @@
     --sidebar-ring: oklch(0.87 0 0);
     --gold: oklch(0.78 0.14 75);
     --ink: oklch(0.22 0.04 245);
+    --glow: oklch(0.704 0.14 182.503);
+    --glow-end: var(--gold);
 }
 
 .dark {
@@ -195,6 +200,68 @@
     --sidebar-ring: oklch(0.439 0 0);
     --gold: oklch(0.82 0.13 80);
     --ink: oklch(0.16 0.03 245);
+    --glow: oklch(0.704 0.14 182.503);
+    --glow-end: var(--gold);
+}
+
+/*
+ * The client's identity colours, applied to the landing page at /
+ * (PublicLayout adds the class). Primary #3b455e (navy),
+ * secondary #f4c688 (sand), secondary 2 #fa7878 (coral). The neutrals are
+ * tinted toward the navy so greys sit with the palette.
+ *
+ * Light: navy leads (buttons, links, logo) and the dark panels are the navy
+ * itself; sand and coral carry the highlights. Headline gradients end on
+ * coral, since sand text on white is too faint to read.
+ * Dark: the navy is too dark to read on a dark page, so sand takes the lead
+ * and the navy becomes the panel colour.
+ */
+.theme-brand {
+    --background: #ffffff;
+    --foreground: #1e2433;
+    --card: #ffffff;
+    --card-foreground: #1e2433;
+    --popover: #ffffff;
+    --popover-foreground: #1e2433;
+    --primary: #3b455e;
+    --primary-foreground: #ffffff;
+    --secondary: #fdf1e0;
+    --secondary-foreground: #3b455e;
+    --muted: #f2f3f6;
+    --muted-foreground: #5f6779;
+    --accent: #f2f3f6;
+    --accent-foreground: #3b455e;
+    --border: #e3e5eb;
+    --input: #e3e5eb;
+    --ring: #9aa1b3;
+    --gold: #f4c688;
+    --ink: #3b455e;
+    --glow: #fa7878;
+    --glow-end: #fa7878;
+}
+
+.dark .theme-brand {
+    --background: #161a24;
+    --foreground: #f3f4f7;
+    --card: #1c212d;
+    --card-foreground: #f3f4f7;
+    --popover: #1c212d;
+    --popover-foreground: #f3f4f7;
+    --primary: #f4c688;
+    --primary-foreground: #2a3142;
+    --secondary: #262c3b;
+    --secondary-foreground: #f3f4f7;
+    --muted: #232938;
+    --muted-foreground: #a3aabb;
+    --accent: #262c3b;
+    --accent-foreground: #f3f4f7;
+    --border: #2c3344;
+    --input: #2c3344;
+    --ring: #6b7490;
+    --gold: #f4c688;
+    --ink: #3b455e;
+    --glow: #fa7878;
+    --glow-end: #f4c688;
 }
 
 @layer base {
