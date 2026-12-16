@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { formatCurrency, formatDateTime, formatNumber } from '@/lib/format';
 import { dashboard } from '@/routes/admin';
 import { index, show } from '@/routes/admin/payments';
+import { show as showStudy } from '@/routes/admin/studies';
 import type {
     OptionItem,
     Paginated,
@@ -160,9 +161,12 @@ const total = computed(() =>
                             </p>
                         </td>
                         <td class="px-4 py-3">
-                            <p class="max-w-56 truncate">
-                                {{ payment.study?.title }}
-                            </p>
+                            <Link
+                                v-if="payment.study"
+                                :href="showStudy(payment.study.id)"
+                                class="block max-w-56 truncate hover:text-primary hover:underline"
+                                >{{ payment.study.title }}</Link
+                            >
                             <p class="text-xs text-muted-foreground">
                                 {{ payment.study?.reference }}
                             </p>

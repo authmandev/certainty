@@ -22,6 +22,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { formatCurrency, formatDateTime } from '@/lib/format';
 import { dashboard } from '@/routes/admin';
 import { approve, index, reject } from '@/routes/admin/payments';
+import { show as showStudy } from '@/routes/admin/studies';
 import type { StudyPaymentDetail } from '@/types';
 
 const props = defineProps<{
@@ -197,9 +198,12 @@ function submitReject(): void {
                         <div class="flex justify-between gap-3 py-2">
                             <dt class="text-muted-foreground">الدراسة</dt>
                             <dd class="min-w-0 text-end">
-                                <p class="truncate font-medium">
-                                    {{ payment.study?.title }}
-                                </p>
+                                <Link
+                                    v-if="payment.study"
+                                    :href="showStudy(payment.study.id)"
+                                    class="block truncate font-medium hover:text-primary hover:underline"
+                                    >{{ payment.study.title }}</Link
+                                >
                                 <p class="text-xs text-muted-foreground">
                                     {{ payment.study?.reference }} ·
                                     {{ payment.study?.completion_percentage }}%
