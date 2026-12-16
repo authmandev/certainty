@@ -155,7 +155,9 @@ return [
      * @see https://github.com/chrome-php/chrome
      */
     'chrome' => [
-        'chrome_binary' => env('LARAVEL_PDF_CHROME_BINARY'),
+        // An empty value (`LARAVEL_PDF_CHROME_BINARY=`) must mean "not set", so
+        // chrome-php auto-detects Chrome; an empty string would be run as is.
+        'chrome_binary' => env('LARAVEL_PDF_CHROME_BINARY') ?: null,
 
         'no_sandbox' => env('LARAVEL_PDF_CHROME_NO_SANDBOX', false),
 
@@ -165,7 +167,7 @@ return [
 
         'operation_timeout' => env('LARAVEL_PDF_CHROME_OPERATION_TIMEOUT', 5000),
 
-        'user_data_dir' => env('LARAVEL_PDF_CHROME_USER_DATA_DIR'),
+        'user_data_dir' => env('LARAVEL_PDF_CHROME_USER_DATA_DIR') ?: null,
 
         'custom_flags' => [],
 
