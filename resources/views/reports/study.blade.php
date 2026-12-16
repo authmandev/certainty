@@ -44,7 +44,9 @@
         /* Cover */
         .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 8mm 4mm; }
         .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14pt; color: var(--brand); }
-        .brand svg { width: 34px; height: 34px; fill: var(--brand); }
+        .brand img { width: 32px; height: auto; }
+        /* Fixed elements repeat on every printed page; z-index keeps it behind the content. */
+        .watermark { position: fixed; top: 50%; left: 50%; width: 90mm; transform: translate(-50%, -50%); opacity: 0.06; z-index: -1; pointer-events: none; }
         .cover-title { border-inline-start: 6px solid var(--gold); padding-inline-start: 18px; }
         .cover-title .kicker { color: var(--brand); font-weight: 600; font-size: 12pt; }
         .cover-title h1 { font-size: 26pt; font-weight: 700; margin: 6px 0; }
@@ -70,6 +72,8 @@
         thead { display: table-header-group; }
         tr { break-inside: avoid; }
         th { background: var(--brand); color: #fff; font-weight: 600; text-align: start; padding: 6px 8px; }
+        /* Sub-labels in headers sit on the brand colour, so the muted grey is unreadable there. */
+        th .sub { color: rgba(255, 255, 255, 0.85); }
         td { border-bottom: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
         td.amount, th.amount, td.amount .sub, td.amount .sub.num { text-align: left; }
         tr.strong td { font-weight: 700; background: #f8fafc; }
@@ -90,10 +94,12 @@
 </head>
 <body>
 
+<img class="watermark" src="data:image/png;base64,{{ $logo }}" alt="">
+
 {{-- Cover --}}
 <div class="cover page">
     <div class="brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M6 3h20a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm2.5 18.5a1.5 1.5 0 0 0 2.12 2.12l5.38-5.38 3.38 3.38a1.5 1.5 0 0 0 2.12 0l5-5a1.5 1.5 0 1 0-2.12-2.12L20.44 18.44l-3.38-3.38a1.5 1.5 0 0 0-2.12 0L8.5 21.5ZM9 8.5a1.5 1.5 0 0 0 0 3h6a1.5 1.5 0 0 0 0-3H9Z"/></svg>
+        <img src="data:image/png;base64,{{ $logo }}" alt="">
         <span>{{ $company }}</span>
     </div>
     <div class="cover-title">

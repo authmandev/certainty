@@ -49,6 +49,8 @@ class StudyReportPresenter
                 'name' => Config::array('certainty.study_currencies')[$currency] ?? $currency,
             ],
             'fonts' => $this->fonts(),
+            // Embedded like the fonts, so the PDF never fetches it.
+            'logo' => base64_encode((string) file_get_contents(resource_path('images/certainty-icon.png'))),
             'profitabilityChart' => ReportCharts::lines(
                 array_map(fn (int $year): string => (string) $year, $years),
                 [
